@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1119">
+  <title>Token Radar | Research terminal</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="frame">
+    <header class="masthead">
+      <a class="brand" href="#" aria-label="Token Radar home"><span class="brand-icon">T</span><span>FIELDNOTES <b>/ TOKEN RADAR</b></span></a>
+      <div class="mast-meta"><span class="live-dot"></span><span>FROZEN DATASET</span><i></i><span id="snapshot-date">—</span><i></i><span id="model-version">RADAR / —</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">PROTOCOL RESEARCH&nbsp; / &nbsp;01</p>
+          <h1>Find the signal<br><em>before the ticker.</em></h1>
+          <p class="hero-text">A comparative watchlist for protocols whose public snapshot records no token. Every implied value is a transparent peer model, not a forecast or a claim about future issuance.</p>
+          <div class="hero-actions"><button id="focus-toggle" class="focus-button" type="button" aria-pressed="false"><span>◎</span> Focus 40</button><span class="hint">The snapshot watchlist is a floor, never the full radar.</span></div>
+        </div>
+        <div class="hero-aside">
+          <div class="signal-mark"><span></span><span></span><span></span><span></span><span></span><b>PRE-LAUNCH<br>RESEARCH</b></div>
+          <p>ONE SNAPSHOT<br>758 PROTOCOL RECORDS<br>ZERO NETWORK CALLS</p>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="Snapshot summary">
+        <article class="metric metric-accent"><span class="metric-label">FOCUS LIST COVERAGE</span><strong id="coverage">—</strong><small>watchlist slugs found in ranking</small></article>
+        <article class="metric"><span class="metric-label">RANKED</span><strong id="ranked-count">—</strong><small>eligible pre-token records</small></article>
+        <article class="metric"><span class="metric-label">LIVE TOKEN RECORDS</span><strong id="live-count">—</strong><small>shown in a separate ledger</small></article>
+        <article class="metric"><span class="metric-label">CALIBRATION PEERS</span><strong id="peer-count">—</strong><small>clipped market-cap / TVL ratios</small></article>
+      </section>
+
+      <section class="board-section" aria-labelledby="board-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">THE RADAR &nbsp; / &nbsp; RANKED BOARD</p><h2 id="board-title">Implied value, with the workings shown.</h2></div>
+          <div class="result-count"><b id="result-count">—</b><span>protocols in view</span></div>
+        </div>
+        <div class="view-switch" role="group" aria-label="Data view"><button id="view-board" type="button" aria-pressed="true">Pre-token ranking</button><button id="view-live" type="button" aria-pressed="false">Token on record <span id="live-tab-count">—</span></button></div>
+        <div class="toolbar">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search protocol, category, or chain" autocomplete="off"></label>
+          <label class="filter"><span>CATEGORY</span><select id="category-filter"><option value="">All categories</option></select></label>
+          <label class="filter"><span>CHAIN</span><select id="chain-filter"><option value="">All chains</option></select></label>
+          <label class="filter"><span>CONFIDENCE</span><select id="confidence-filter"><option value="">All levels</option><option>High</option><option>Medium</option><option>Low</option></select></label>
+          <label class="filter"><span>TVL RANGE</span><select id="size-filter"><option value="">Any size</option><option value="focus">$50m+ focus</option><option value="medium">$100m–$1b</option><option value="large">$1b+</option><option value="small">Below $100m</option></select></label>
+          <label class="filter"><span>7D TREND</span><select id="trend-filter"><option value="">Any change</option><option value="up">Growing ≥ 0%</option><option value="down">Declining &lt; 0%</option><option value="unknown">Unreported</option></select></label>
+          <button id="clear-filters" class="clear-button" type="button">Reset</button>
+        </div>
+        <div class="table-shell">
+          <table>
+            <thead><tr>
+              <th><button data-sort="rank" type="button">RANK <span></span></button></th>
+              <th><button data-sort="name" type="button">PROTOCOL / CATEGORY <span></span></button></th>
+              <th><button data-sort="tvl_usd" type="button">TVL <span></span></button></th>
+              <th><button data-sort="change_7d" type="button">7D CHANGE <span></span></button></th>
+              <th><button data-sort="implied_value_usd" type="button">IMPLIED VALUE <span>↓</span></button></th>
+              <th><button data-sort="multiple" type="button">PEER MULTIPLE <span></span></button></th>
+              <th><button data-sort="confidence" type="button">CONFIDENCE <span></span></button></th>
+              <th aria-label="Open details"></th>
+            </tr></thead>
+            <tbody id="board-rows"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state" hidden>No protocols match these filters. Reset one or more selections to restore the board.</div>
+        </div>
+        <p class="table-note"><span>Click any row for the full model and an eight-step participation plan.</span><span>Sortable · filterable · all <b id="total-count">—</b> ranked rows</span></p>
+      </section>
+
+      <section class="model-section">
+        <div class="section-heading model-heading">
+          <div><p class="eyebrow">METHOD &nbsp; / &nbsp; TRANSPARENCY</p><h2>One snapshot. A bounded peer model.</h2></div>
+          <span class="method-stamp">MODEL · 01.4</span>
+        </div>
+        <div class="model-grid">
+          <article class="method-card formula-card"><span class="card-kicker">ESTIMATOR</span><p class="formula">TVL × peer MCap / TVL<br>× 7d flow adjustment × age factor</p><p>Peer ratios are winsorized to 0.02×–3.00×. The center is the median; the displayed range uses the interquartile peer band.</p></article>
+          <article class="method-card"><span class="card-kicker">PEER LADDER</span><ol><li>Same category</li><li>Functional group</li><li>Similar TVL scale</li><li>Global peer pool</li></ol><p>At each row we show the level actually selected and its sample count.</p></article>
+          <article class="method-card"><span class="card-kicker">MODEL ADJUSTMENTS</span><p>Seven-day TVL change moves the estimate by at most ±18%; missing change is neutral. Tracked age scales from 0.82× to 1.00× over two years; missing age uses 0.91×.</p><p class="limits">A cross-sectional ratio is not a future FDV or token return.</p></article>
+          <article class="method-card"><span class="card-kicker">READ THE LABEL</span><p><b>High</b>: 18+ same-category peers, narrower band. <b>Medium</b>: 8+ selected peers, moderate spread. Everything else is <b>Low</b>.</p><p>Confidence describes peer support and dispersion—not the odds of a launch.</p></article>
+        </div>
+        <p class="disclosure"><b>Limits &amp; risk.</b> Data is a frozen DefiLlama protocol snapshot dated <span id="source-date">—</span>. “No token on record” describes those fields only; it does not establish that a token is absent. Rankings are a model claim, not make.fun’s endorsement. Farm plans are category-based research prompts, not verified protocol instructions. Check current official domains, eligibility, liquidity, fees, lockups and exit routes before acting. Airdrops are uncertain; never connect a wallet or sign an unfamiliar transaction.</p>
+      </section>
+
+      <footer><span>FIELDNOTES <b>/ TOKEN RADAR</b></span><span>STATIC RESEARCH VIEW · NO EXTERNAL REQUESTS</span><span id="ledger-note">—</span></footer>
+    </main>
+  </div>
+
+  <dialog id="detail" class="detail-panel" aria-labelledby="detail-title">
+    <div class="detail-top"><span class="eyebrow">PROTOCOL DOSSIER&nbsp; / &nbsp;<span id="detail-rank">—</span></span><button id="close-detail" class="close-button" type="button" aria-label="Close details">×</button></div>
+    <div id="detail-content"></div>
+  </dialog>
+  <script src="../data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
